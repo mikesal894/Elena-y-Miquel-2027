@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elena & Miquel</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #B8860B;
+            --accent-terracotta: #C85A3A;
+            --dark-green: #2D5143;
+            --cream: #FDFAF5;
+            --dark-brown: #3D2817;
+            --taupe: #9B8B7E;
+            --light-beige: #F5F0E8;
+            --shadow: rgba(61, 40, 23, 0.1);
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--cream);
+            color: var(--dark-brown);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--cream);
+            border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+            z-index: 100;
+            padding: 0;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .hamburger {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--taupe);
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.3s ease;
+        }
+
+        .hamburger:hover {
+            color: var(--accent-terracotta);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background-color: var(--cream);
+            border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+            padding: 15px 20px;
+            gap: 0;
+            align-items: flex-start;
+        }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--taupe);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            display: block;
+            padding: 8px 0;
+        }
+
+        nav a:hover {
+            color: var(--accent-terracotta);
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 2px solid var(--taupe);
+            color: var(--taupe);
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .lang-btn:hover {
+            color: var(--accent-terracotta);
+            border-color: var(--accent-terracotta);
+        }
+
+        .lang-btn.active {
+            background-color: var(--primary-gold);
+            color: var(--cream);
+            border-color: var(--primary-gold);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(61, 40, 23, 0.7) 0%, rgba(61, 40, 23, 0.7) 100%), url('couple-photo.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+            border-bottom: 2px solid rgba(184, 134, 11, 0.2);
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 80px;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 15px;
+            letter-spacing: 6px;
+            word-spacing: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            line-height: 1;
+            text-shadow: 2px 2px 8px rgba(61, 40, 23, 0.5);
+        }
+
+        .hero .ampersand {
+            color: var(--primary-gold);
+            font-style: italic;
+            text-shadow: 2px 2px 8px rgba(61, 40, 23, 0.5);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--cream);
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 6px rgba(61, 40, 23, 0.5);
+        }
+
+
+        /* COUNTDOWN */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--primary-gold);
+            display: block;
+            margin-bottom: 8px;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+        }
+
+        .countdown-label {
+            font-size: 13px;
+            color: var(--cream);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+            font-weight: 600;
+        }
+
+        /* COUNTDOWN BUTTONS */
+        .countdown-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .countdown-btn {
+            padding: 10px 24px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .countdown-btn-primary {
+            background-color: var(--primary-gold);
+            color: var(--cream);
+        }
+
+        .countdown-btn-primary:hover {
+            background-color: var(--accent-terracotta);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .countdown-btn-secondary {
+            background-color: var(--dark-green);
+            color: var(--cream);
+        }
+
+        .countdown-btn-secondary:hover {
+            background-color: var(--accent-terracotta);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        /* SECTION STYLING */
+        section {
+            padding: 80px 20px;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.1);
+        }
+
+        section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 44px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary-gold);
+        }
+
+        /* DETAILS SECTION */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .detail-card {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--light-beige);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-gold);
+        }
+
+        .detail-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--accent-terracotta);
+            font-size: 22px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .detail-card p {
+            font-size: 18px;
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+        }
+
+        .detail-card .detail-time {
+            color: var(--taupe);
+            font-size: 14px;
+        }
+
+        /* QR SECTION */
+        .qr-section {
+            text-align: center;
+        }
+
+        .qr-container {
+            background-color: var(--light-beige);
+            padding: 40px;
+            border-radius: 12px;
+            display: inline-block;
+            margin: 40px auto;
+        }
+
+        .qr-placeholder {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-gold));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .qr-section p {
+            margin-top: 20px;
+            color: var(--taupe);
+            font-size: 14px;
+        }
+
+        /* FOTOS Y MÚSICA - TWO COLUMN LAYOUT */
+        .fotos-musica-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+            align-items: start;
+        }
+
+        .fotos-column, .musica-column {
+            padding: 30px;
+            background-color: var(--light-beige);
+            border-radius: 12px;
+        }
+
+        .fotos-column h3, .musica-column h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--accent-terracotta);
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .fotos-column p, .musica-column p {
+            text-align: center;
+            color: var(--taupe);
+            margin-bottom: 20px;
+        }
+
+        /* FORM STYLING */
+        .form-section {
+            max-width: 600px;
+            margin: 50px auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-brown);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(184, 134, 11, 0.3);
+            border-radius: 6px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            background-color: var(--light-beige);
+            color: var(--dark-brown);
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-terracotta);
+            background-color: var(--cream);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0;
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-gold);
+            color: var(--cream);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-terracotta);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* ACCOMMODATION CARDS */
+        .accommodation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .accommodation-card {
+            background-color: var(--light-beige);
+            border-radius: 12px;
+            padding: 30px;
+            border-top: 4px solid var(--accent-terracotta);
+        }
+
+        .accommodation-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .accommodation-card .price {
+            color: var(--primary-gold);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .accommodation-card p {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--taupe);
+        }
+
+        .accommodation-card a {
+            display: inline-block;
+            color: var(--accent-terracotta);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .accommodation-card a:hover {
+            color: var(--dark-green);
+        }
+
+        .accommodation-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .accommodation-card .stars {
+            color: var(--primary-gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .accommodation-card .address {
+            font-size: 14px;
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+        }
+
+        .accommodation-card .description {
+            flex-grow: 1;
+        }
+
+        .hotel-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .accommodation-card a.hotel-btn {
+            flex: 1 1 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            white-space: nowrap;
+            line-height: 1.2;
+            padding: 10px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+
+        .accommodation-card a.hotel-btn-map {
+            background-color: transparent;
+            color: var(--dark-green);
+            border: 2px solid var(--dark-green);
+        }
+
+        .accommodation-card a.hotel-btn-map:hover {
+            background-color: var(--dark-green);
+            color: var(--cream);
+        }
+
+        .accommodation-card a.hotel-btn-book {
+            background-color: var(--primary-gold);
+            color: var(--cream);
+            border: 2px solid var(--primary-gold);
+        }
+
+        .accommodation-card a.hotel-btn-book:hover {
+            background-color: var(--accent-terracotta);
+            border-color: var(--accent-terracotta);
+            color: var(--cream);
+        }
+
+
+
+
+        .discount-code {
+            flex: 1;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark-brown);
+            letter-spacing: 1px;
+            word-break: break-all;
+        }
+
+        .discount-code.pending {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--taupe);
+            letter-spacing: 0;
+            word-break: normal;
+        }
+
+
+
+
+
+        .price-note {
+            text-align: center;
+            font-size: 13px;
+            color: var(--taupe);
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        /* HOTEL CARDS - COMPACT */
+        .accommodation-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin: 40px auto 0;
+            max-width: 860px;
+        }
+
+        @media (max-width: 700px) {
+            .accommodation-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .accommodation-card {
+                padding: 16px !important;
+            }
+
+            .accommodation-card h3 {
+                font-size: 17px !important;
+            }
+
+            .accommodation-card h3 .stars {
+                font-size: 11px !important;
+                letter-spacing: 0 !important;
+                margin-left: 2px !important;
+            }
+        }
+
+        .accommodation-card {
+            padding: 20px;
+            border-top-width: 3px;
+        }
+
+        .accommodation-card h3 {
+            font-size: 20px;
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .accommodation-card h3 .stars {
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin: 0 0 0 4px;
+            vertical-align: 2px;
+            white-space: nowrap;
+        }
+
+        .accommodation-card .address {
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .accommodation-card .price {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .accommodation-card p.description {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .hotel-buttons {
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .accommodation-card a.hotel-btn {
+            flex: 1 1 100px;
+            padding: 8px 6px;
+            font-size: 12px;
+            border-width: 1.5px;
+        }
+
+        .accommodation-card .hotel-buttons {
+            margin-bottom: 10px;
+        }
+
+        .discount-chip {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 100%;
+            padding: 5px 12px;
+            border: 1px dashed var(--primary-gold);
+            border-radius: 999px;
+            background-color: var(--cream);
+            color: var(--dark-brown);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            line-height: 1.3;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .discount-chip:not(:disabled)::after {
+            content: '⧉';
+            font-size: 13px;
+            color: var(--primary-gold);
+        }
+
+        .discount-chip:not(:disabled):hover {
+            border-style: solid;
+            background-color: rgba(184, 134, 11, 0.1);
+        }
+
+        .discount-chip:disabled {
+            cursor: default;
+        }
+
+        .discount-chip .chip-label {
+            color: var(--taupe);
+            font-weight: 600;
+        }
+
+        .discount-chip .discount-code {
+            flex: none;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .discount-chip.copied .discount-code {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+        }
+
+        .discount-chip.copied,
+        .discount-chip.copied:hover {
+            background-color: var(--dark-green);
+            border-color: var(--dark-green);
+            border-style: solid;
+            color: var(--cream);
+        }
+
+        .discount-chip.copied .chip-label,
+        .discount-chip.copied::after {
+            display: none;
+        }
+
+        /* FORM STATES */
+        .error-message {
+            display: none;
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        /* COUNTDOWN MESSAGE */
+        .hero .countdown-message {
+            display: none;
+            font-family: 'Great Vibes', cursive;
+            font-size: 44px;
+            color: var(--primary-gold);
+            margin: 30px 0 40px;
+            letter-spacing: 1px;
+        }
+
+        /* SPOTIFY SECTION */
+        .spotify-container {
+            margin: 0;
+            text-align: center;
+        }
+
+        .spotify-description {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            margin-bottom: 20px;
+        }
+
+        .spotify-description p {
+            margin-bottom: 15px;
+            color: var(--taupe);
+            font-size: 14px;
+        }
+
+        .spotify-btn {
+            display: inline-block;
+            background-color: #1DB954;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .spotify-btn:hover {
+            background-color: #1ed760;
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 20px;
+            background-color: var(--light-beige);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--light-beige);
+            transition: background-color 0.3s ease;
+            border-left: 4px solid var(--primary-gold);
+        }
+
+        .faq-question:hover {
+            background-color: rgba(184, 134, 11, 0.1);
+        }
+
+        .faq-question h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--dark-brown);
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .faq-toggle {
+            color: var(--primary-gold);
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 20px;
+            background-color: var(--cream);
+            color: var(--taupe);
+            border-top: 1px solid rgba(184, 134, 11, 0.2);
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--cream);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 0;
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .heart {
+            color: var(--accent-terracotta);
+        }
+
+        .nav-menu li {
+            width: 100%;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.1);
+        }
+
+        .nav-menu li:last-child {
+            border-bottom: none;
+        }
+
+        /* TIMELINE MARCO */
+        .timeline-marco {
+            border: 3px solid var(--primary-gold);
+            box-shadow: inset 0 0 0 3px var(--cream),
+                        0 0 0 6px var(--dark-green),
+                        0 8px 24px rgba(61, 40, 23, 0.2);
+        }
+
+        /* CRONOGRAMA SECTION */
+        #detalles {
+            background-image: url('cronograma-floral.png');
+            background-repeat: repeat-x;
+            background-size: cover;
+            background-attachment: scroll;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+
+            .hero {
+                min-height: 500px;
+                background-attachment: scroll;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            section h2 {
+                font-size: 36px;
+            }
+
+            .countdown-container {
+                gap: 8px;
+            }
+
+            .countdown-item {
+                min-width: 60px;
+                padding: 8px;
+            }
+
+            .countdown-number {
+                font-size: 28px;
+                margin-bottom: 4px;
+            }
+
+            .countdown-label {
+                font-size: 10px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown-buttons {
+                gap: 15px;
+            }
+
+            .countdown-btn {
+                flex: 1;
+                min-width: 160px;
+            }
+
+            .fotos-musica-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .fotos-column, .musica-column {
+                padding: 15px;
+            }
+
+            .fotos-column h3, .musica-column h3 {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+
+            .fotos-column p, .musica-column p {
+                font-size: 13px;
+                margin-bottom: 12px;
+            }
+
+            .qr-placeholder {
+                width: 180px;
+                height: 180px;
+                font-size: 12px;
+            }
+        }
+
+        /* FLOATING GAME BUTTON */
+        #floatingGameBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #FF69B4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4);
+            z-index: 999;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+        }
+
+        #floatingGameBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(255, 105, 180, 0.6);
+        }
+
+        #floatingGameBtn:active {
+            transform: scale(0.95);
+        }
+
+        /* GAME MODAL */
+        #gameModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 10px;
+            width: 95%;
+            max-width: 1200px;
+            height: 90%;
+            max-height: 800px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        #closeGameBtn {
+            background: rgba(255,255,255,0.3);
+            border: 2px solid white;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        #closeGameBtn:hover {
+            background: rgba(255,255,255,0.5);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow: hidden;
+            width: 100%;
+            padding: 0;
+            display: flex;
+            background: #000;
+        }
+
+        #gameContainer {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        #gameContainer iframe {
+            width: 100% !important;
+            height: 100% !important;
+            border: none;
+            border-radius: 0 0 10px 10px;
+            display: block;
+            background: #000;
+        }
+
+        @media (max-width: 768px) {
+            #floatingGameBtn {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .modal-content {
+                width: 98%;
+                height: 90vh;
+                max-width: none;
+                max-height: none;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .modal-header h2 {
+                font-size: 18px;
+            }
+
+            #closeGameBtn {
+                width: 36px;
+                height: 36px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-content {
+                width: 99%;
+                height: 92vh;
+            }
+
+            .modal-header {
+                padding: 12px 15px;
+            }
+
+            .modal-header h2 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-header">
+            <button class="hamburger" id="hamburger">☰</button>
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="es" onclick="setLanguage('es')">ES</button>
+                <button class="lang-btn" data-lang="ca" onclick="setLanguage('ca')">CA</button>
+            </div>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#inicio" data-es="Inicio" data-ca="Inici">Inicio</a></li>
+            <li><a href="#detalles" data-es="Cronograma" data-ca="Cronograma">Cronograma</a></li>
+            <li><a href="#viaje" data-es="Detalles Prácticos" data-ca="Detalls Pràctics">Detalles Prácticos</a></li>
+            <li><a href="#alojamiento" data-es="Alojamiento" data-ca="Allotjament">Alojamiento</a></li>
+            <li><a href="#confirmacion" data-es="Confirmación" data-ca="Confirmació">Confirmación</a></li>
+            <li><a href="#fotos" data-es="Música" data-ca="Música">Música</a></li>
+            <li><a href="#faq" data-es="FAQ" data-ca="FAQ">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1><span>Elena</span><span class="ampersand">&</span><span>Miquel</span></h1>
+            <p data-es="30 de octubre de 2027" data-ca="30 d'octubre de 2027">30 de octubre de 2027</p>
+            <p style="font-size: 16px; margin-bottom: 30px;" data-es="Finca Buenavista, Murcia" data-ca="Finca Buenavista, Múrcia">Finca Buenavista, Murcia</p>
+
+            <!-- COUNTDOWN -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="dias">0</span>
+                    <span class="countdown-label" data-es="Días" data-ca="Dies">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="horas">0</span>
+                    <span class="countdown-label" data-es="Horas" data-ca="Hores">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutos">0</span>
+                    <span class="countdown-label" data-es="Minutos" data-ca="Minuts">Minutos</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="segundos">0</span>
+                    <span class="countdown-label" data-es="Segundos" data-ca="Segons">Segundos</span>
+                </div>
+            </div>
+            <p class="countdown-message" id="countdownMessage" data-es="¡Hoy es el gran día!" data-ca="Avui és el gran dia!">¡Hoy es el gran día!</p>
+
+            <!-- COUNTDOWN BUTTONS -->
+            <div class="countdown-buttons">
+                <a href="#confirmacion" class="countdown-btn countdown-btn-primary" data-es="Confirmar Asistencia" data-ca="Confirmar Assistència">Confirmar Asistencia</a>
+                <a href="#viaje" class="countdown-btn countdown-btn-secondary" data-es="Información Importante" data-ca="Informació important">Información Importante</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRONOGRAMA -->
+    <section id="detalles">
+        <div class="container">
+            <h2 data-es="Cronograma" data-ca="Cronograma">Cronograma</h2>
+        </div>
+        <img src="timeline.png" alt="Timeline de la boda" style="width: 100%; height: auto; display: block;">
+    </section>
+
+    <!-- DETALLES PRÁCTICOS -->
+    <section id="viaje">
+        <div class="container">
+            <h2 data-es="Detalles Prácticos" data-ca="Detalls Pràctics">Detalles Prácticos</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin: 50px auto; max-width: 900px;">
+                <div class="detail-card" style="text-align: left;">
+                    <h3 data-es="Ubicación" data-ca="Ubicació">Ubicación</h3>
+                    <p><strong>Finca Buenavista</strong><br>
+                    <span data-es="Murcia, España" data-ca="Múrcia, Espanya">Murcia, España</span></p>
+                    <p style="margin-top: 15px;">
+                        <a href="https://maps.google.com/?q=Finca+Buenavista+Murcia+España" target="_blank" style="color: var(--accent-terracotta); text-decoration: none; font-weight: 600;" data-es="📍 Ver en Google Maps" data-ca="📍 Veure a Google Maps">📍 Ver en Google Maps</a>
+                    </p>
+                </div>
+
+                <div class="detail-card" style="text-align: left;">
+                    <h3 data-es="Cómo Llegar" data-ca="Com Arribar">Cómo Llegar</h3>
+                    <p><strong data-es="En coche:" data-ca="En cotxe:">En coche:</strong> <span data-es="La finca está bien comunicada y cuenta con amplio estacionamiento." data-ca="La finca està ben comunicada i disposa d'un ampli aparcament.">La finca está bien comunicada y cuenta con amplio estacionamiento.</span></p>
+                    <p style="margin-top: 15px;"><strong data-es="En transporte público:" data-ca="En transport públic:">En transporte público:</strong> <span data-es="Disponemos de shuttle desde el centro de Murcia. Contacta con nosotros para coordinar." data-ca="Disposem d'un servei de llançadora (shuttle) des del centre de Múrcia. Contacta amb nosaltres per coordinar-ho.">Disponemos de shuttle desde el centro de Murcia. Contacta con nosotros para coordinar.</span></p>
+                </div>
+
+                <div class="detail-card" style="text-align: left;">
+                    <h3 data-es="Contacto para Dudas" data-ca="Contacte per a Dubtes">Contacto para Dudas</h3>
+                    <p data-es="Si tienes dudas sobre cómo llegar o necesitas información adicional, no dudes en escribirnos." data-ca="Si tens dubtes sobre com arribar o necessites informació addicional, no dubtis a escriure'ns.">Si tienes dudas sobre cómo llegar o necesitas información adicional, no dudes en escribirnos.</p>
+                    <p style="margin-top: 15px;">
+                        <strong>Elena Hervás</strong><br>
+                        <a href="tel:+34689478916" style="color: var(--accent-terracotta); text-decoration: none;">+34 689478916</a>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>Miquel Salazar</strong><br>
+                        <a href="tel:+34671428692" style="color: var(--accent-terracotta); text-decoration: none;">+34 671428692</a>
+                    </p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#alojamiento" class="countdown-btn countdown-btn-secondary" data-es="Ver Alojamientos Recomendados" data-ca="Veure Allotjaments Recomanats">Ver Alojamientos Recomendados</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFIRMACIÓN DE ASISTENCIA -->
+    <section id="confirmacion">
+        <div class="container">
+            <h2 data-es="Confirma tu Asistencia" data-ca="Confirma la teva Assistència">Confirma tu Asistencia</h2>
+            <div class="form-section">
+                <div class="success-message" id="successMessage" data-es="¡Gracias por confirmar tu asistencia! Nos alegra mucho contar contigo." data-ca="Gràcies per confirmar! Ens fa molta il·lusió comptar amb tu.">¡Gracias por confirmar tu asistencia! Nos alegra mucho contar contigo.</div>
+                <div class="error-message" id="errorMessage" data-es="No hemos podido enviar tu confirmación. Revisa tu conexión a internet e inténtalo de nuevo. Si el problema continúa, escríbenos." data-ca="No hem pogut enviar la teva confirmació. Revisa la connexió a internet i torna-ho a provar. Si el problema continua, escriu-nos.">No hemos podido enviar tu confirmación. Revisa tu conexión a internet e inténtalo de nuevo. Si el problema continúa, escríbenos.</div>
+                <form id="rsvpForm">
+                    <div class="form-group">
+                        <label for="nombre" data-es="Nombre *" data-ca="Nom *">Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" data-es="Email *" data-ca="Correu electrònic *">Email *</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="asistencia-label" data-es="¿Asistirás? *" data-ca="Assistiràs? *">¿Asistirás? *</label>
+                        <div class="radio-group" role="group" aria-labelledby="asistencia-label">
+                            <label>
+                                <input type="radio" name="asistencia" value="si" required>
+                                <span data-es="¡Por supuesto!" data-ca="Per descomptat!">¡Por supuesto!</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="asistencia" value="no" required>
+                                <span data-es="Lamentablemente no puedo" data-ca="Lamentablement no puc">Lamentablemente no puedo</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="acompanantes-label" data-es="¿Acompañantes? *" data-ca="Acompanyants? *">¿Acompañantes? *</label>
+                        <div class="radio-group" role="group" aria-labelledby="acompanantes-label">
+                            <label>
+                                <input type="radio" name="acompanantes" value="1" required>
+                                <span data-es="Solo yo" data-ca="Només jo">Solo yo</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="acompanantes" value="2" required>
+                                <span data-es="+1 acompañante" data-ca="+1 acompanyant">+1 acompañante</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="companion-name-group" style="display: none;">
+                        <label for="companion-name" data-es="Nombre del acompañante *" data-ca="Nom de l'acompanyant *">Nombre del acompañante *</label>
+                        <input type="text" id="companion-name" name="companion-name" autocomplete="name" data-es-placeholder="Nombre del acompañante" data-ca-placeholder="Nom de l'acompanyant" placeholder="Nombre del acompañante">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="transporte-label" data-es="¿Cómo vendrás? *" data-ca="Com vindràs? *">¿Cómo vendrás? *</label>
+                        <div class="radio-group" role="group" aria-labelledby="transporte-label">
+                            <label>
+                                <input type="radio" name="transporte" value="bus" required>
+                                <span data-es="En autobús" data-ca="En autobús">En autobús</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="transporte" value="coche" required>
+                                <span data-es="Con mi propio vehículo" data-ca="Amb el meu vehicle">Con mi propio vehículo</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="transporte" value="indeciso" required>
+                                <span data-es="Aún no he decidido" data-ca="Encara no he decidit">Aún no he decidido</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alergias" data-es="Alergias o restricciones dietéticas" data-ca="Al·lèrgies o restriccions dietètiques">Alergias o restricciones dietéticas</label>
+                        <textarea id="alergias" name="alergias" autocomplete="off" data-es-placeholder="Cuéntanos si tienes alguna restricción..." data-ca-placeholder="Explica'ns si tens alguna restricció..." placeholder="Cuéntanos si tienes alguna restricción..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje" data-es="Mensaje para los novios" data-ca="Missatge per als nuvis">Mensaje para los novios</label>
+                        <textarea id="mensaje" name="mensaje" autocomplete="off" data-es-placeholder="Déjanos un mensaje especial..." data-ca-placeholder="Deixa'ns un missatge especial..." placeholder="Déjanos un mensaje especial..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" data-es="Confirmar Asistencia" data-ca="Confirmar Assistència">Confirmar Asistencia</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALOJAMIENTO RECOMENDADO -->
+    <section id="alojamiento" style="background-color: var(--light-beige);">
+        <div class="container">
+            <h2 data-es="Alojamiento Recomendado" data-ca="Allotjament Recomanat">Alojamiento Recomendado</h2>
+            <div class="accommodation-grid">
+                <div class="accommodation-card">
+                    <h3>Sercotel Amistad Murcia <span class="stars">★★★★</span></h3>
+                    <p class="address">Calle Condestable, 1 · 30009 Murcia</p>
+                    <div class="price">80 – 130 € <span data-es="/ noche*" data-ca="/ nit*">/ noche*</span></div>
+                    <p class="description" data-es="Hotel de 4 estrellas en la zona comercial del centro de Murcia, junto a la Gran Vía." data-ca="Hotel de 4 estrelles a la zona comercial del centre de Múrcia, al costat de la Gran Via.">Hotel de 4 estrellas en la zona comercial del centro de Murcia, junto a la Gran Vía.</p>
+                    <div class="hotel-buttons">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Sercotel+Amistad+Murcia+Calle+Condestable+1+Murcia" target="_blank" rel="noopener" class="hotel-btn hotel-btn-map" data-es="📍 Cómo llegar" data-ca="📍 Com arribar-hi">📍 Cómo llegar</a>
+                        <a href="https://www.sercotelhoteles.com/en/hotel-amistad-murcia" target="_blank" rel="noopener" class="hotel-btn hotel-btn-book" data-es="Reservar" data-ca="Reservar">Reservar</a>
+                    </div>
+                    <button type="button" class="discount-chip" data-hotel="amistad" disabled>
+                        <span class="chip-label" data-es="Código:" data-ca="Codi:">Código:</span>
+                        <span class="discount-code" data-hotel="amistad"></span>
+                    </button>
+                </div>
+
+                <div class="accommodation-card">
+                    <h3>Barceló Murcia Siete Coronas <span class="stars">★★★★</span></h3>
+                    <p class="address">Paseo de Garay, 5 · 30003 Murcia</p>
+                    <div class="price">90 – 150 € <span data-es="/ noche*" data-ca="/ nit*">/ noche*</span></div>
+                    <p class="description" data-es="Hotel renovado a orillas del río Segura, a 5 minutos a pie de la catedral." data-ca="Hotel renovat a la vora del riu Segura, a 5 minuts a peu de la catedral.">Hotel renovado a orillas del río Segura, a 5 minutos a pie de la catedral.</p>
+                    <div class="hotel-buttons">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Barcel%C3%B3+Murcia+Siete+Coronas+Paseo+de+Garay+5+Murcia" target="_blank" rel="noopener" class="hotel-btn hotel-btn-map" data-es="📍 Cómo llegar" data-ca="📍 Com arribar-hi">📍 Cómo llegar</a>
+                        <a href="https://barcelo.com/es/hoteles/espana/murcia/occidental-murcia-siete-coronas" target="_blank" rel="noopener" class="hotel-btn hotel-btn-book" data-es="Reservar" data-ca="Reservar">Reservar</a>
+                    </div>
+                    <button type="button" class="discount-chip" data-hotel="barcelo" disabled>
+                        <span class="chip-label" data-es="Código:" data-ca="Codi:">Código:</span>
+                        <span class="discount-code" data-hotel="barcelo"></span>
+                    </button>
+                </div>
+
+                <div class="accommodation-card">
+                    <h3>Hotel Murcia Rincón de Pepe <span class="stars">★★★★</span></h3>
+                    <p class="address">Calle Apóstoles, 34 · 30001 Murcia</p>
+                    <div class="price">90 – 160 € <span data-es="/ noche*" data-ca="/ nit*">/ noche*</span></div>
+                    <p class="description" data-es="En pleno centro histórico, a unos 100 metros de la catedral. Afiliado a Meliá." data-ca="En ple centre històric, a uns 100 metres de la catedral. Afiliat a Meliá.">En pleno centro histórico, a unos 100 metros de la catedral. Afiliado a Meliá.</p>
+                    <div class="hotel-buttons">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Murcia+Rinc%C3%B3n+de+Pepe+Calle+Ap%C3%B3stoles+34+Murcia" target="_blank" rel="noopener" class="hotel-btn hotel-btn-map" data-es="📍 Cómo llegar" data-ca="📍 Com arribar-hi">📍 Cómo llegar</a>
+                        <a href="https://www.melia.com/es/hoteles/espana/murcia/hotel-murcia-rincon-de-pepe-by-melia" target="_blank" rel="noopener" class="hotel-btn hotel-btn-book" data-es="Reservar" data-ca="Reservar">Reservar</a>
+                    </div>
+                    <button type="button" class="discount-chip" data-hotel="rincon" disabled>
+                        <span class="chip-label" data-es="Código:" data-ca="Codi:">Código:</span>
+                        <span class="discount-code" data-hotel="rincon"></span>
+                    </button>
+                </div>
+
+                <div class="accommodation-card">
+                    <h3>Hotel Cetina Murcia <span class="stars">★★★</span></h3>
+                    <p class="address">Calle Radio Murcia, 3 · 30001 Murcia</p>
+                    <div class="price">70 – 110 € <span data-es="/ noche*" data-ca="/ nit*">/ noche*</span></div>
+                    <p class="description" data-es="Hotel boutique en el centro histórico, junto al Real Casino y la catedral." data-ca="Hotel boutique al centre històric, al costat del Reial Casino i de la catedral.">Hotel boutique en el centro histórico, junto al Real Casino y la catedral.</p>
+                    <div class="hotel-buttons">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Cetina+Murcia+Calle+Radio+Murcia+3" target="_blank" rel="noopener" class="hotel-btn hotel-btn-map" data-es="📍 Cómo llegar" data-ca="📍 Com arribar-hi">📍 Cómo llegar</a>
+                        <a href="https://www.cetinahotels.com/cetina-murcia/" target="_blank" rel="noopener" class="hotel-btn hotel-btn-book" data-es="Reservar" data-ca="Reservar">Reservar</a>
+                    </div>
+                    <button type="button" class="discount-chip" data-hotel="cetina" disabled>
+                        <span class="chip-label" data-es="Código:" data-ca="Codi:">Código:</span>
+                        <span class="discount-code" data-hotel="cetina"></span>
+                    </button>
+                </div>
+            </div>
+            <p class="price-note" data-es="*Precios orientativos por noche en habitación doble. Consulta la tarifa final en la web de cada hotel." data-ca="*Preus orientatius per nit en habitació doble. Consulta la tarifa final a la web de cada hotel.">*Precios orientativos por noche en habitación doble. Consulta la tarifa final en la web de cada hotel.</p>
+        </div>
+    </section>
+
+    <!-- MÚSICA -->
+    <section id="fotos">
+        <div class="container">
+            <h2 data-es="Nuestra Música" data-ca="La nostra Música">Nuestra Música</h2>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="musica-column">
+                    <h3 data-es="🎵 Nuestra Playlist" data-ca="🎵 La nostra Playlist">🎵 Nuestra Playlist</h3>
+                    <div class="spotify-container">
+                        <div class="spotify-description">
+                            <p style="font-size: 16px; margin-bottom: 15px;">
+                                <strong data-es="¿Tienes una canción favorita que quieras que suene en nuestra boda?" data-ca="Tens una cançó preferida que vulguis que soni a la nostra boda?">¿Tienes una canción favorita que quieras que suene en nuestra boda?</strong>
+                            </p>
+                            <p style="margin-bottom: 20px;" data-es="Hemos creado una playlist colaborativa en Spotify. ¡Añade tus canciones favoritas para que suenen durante la recepción!" data-ca="Hem creat una playlist col·laborativa a Spotify. Afegeix les teves cançons favorites perquè sonin durant la recepció!">Hemos creado una playlist colaborativa en Spotify. ¡Añade tus canciones favoritas para que suenen durante la recepción!</p>
+                            <a href="https://open.spotify.com/playlist/00mRfWe4uqDYFgiif0drNe?si=L6HPFHq_TGeT8izXUcX0Qw" class="spotify-btn" target="_blank" data-es="Acceder a Spotify" data-ca="Accedir a Spotify">Acceder a Spotify</a>
+                        </div>
+                        <p style="color: var(--taupe); font-size: 13px; margin-top: 15px;">
+                            <em data-es="La playlist se actualizará hasta una semana antes de la boda" data-ca="La playlist s'actualitzarà fins a una setmana abans de la boda">La playlist se actualizará hasta una semana antes de la boda</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <h2 data-es="Preguntas Frecuentes" data-ca="Preguntes Freqüents">Preguntas Frecuentes</h2>
+            <div style="max-width: 700px; margin: 50px auto;">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3 data-es="¿Cuál es la hora de llegada recomendada?" data-ca="Quina és l'hora d'arribada recomanada?">¿Cuál es la hora de llegada recomendada?</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-es="Recomendamos llegar entre las 12:30 y las 12:45 para la ceremonia." data-ca="Recomanem arribar entre les 12:30 i les 12:45 per a la cerimònia.">Recomendamos llegar entre las 12:30 y las 12:45 para la ceremonia.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3 data-es="¿Se puede traer pareja o acompañante?" data-ca="Es pot portar parella o acompanyant?">¿Se puede traer pareja o acompañante?</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-es="Sí, podéis traer acompañante. Por favor indicadlo en el formulario de confirmación." data-ca="Sí, podeu portar acompanyant. Si us plau, indiqueu-ho al formulari de confirmació.">Sí, podéis traer acompañante. Por favor indicadlo en el formulario de confirmación.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3 data-es="¿Pueden asistir niños?" data-ca="Poden venir nens?">¿Pueden asistir niños?</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-es="Sí, pueden asistir niños. Por favor indicad menú infantil en restricciones dietéticas." data-ca="Sí, els nens poden venir. Si us plau, indiqueu que necessiteu menú infantil a l'apartat d'al·lèrgies i restriccions dietètiques.">Sí, pueden asistir niños. Por favor indicad menú infantil en restricciones dietéticas.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3 data-es="¿Hay opciones vegetarianas o veganas?" data-ca="Hi ha opcions vegetarianes o veganes?">¿Hay opciones vegetarianas o veganas?</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-es="Sí, contamos con opciones de menú vegetariano y vegano. Por favor indicadlo en restricciones dietéticas." data-ca="Sí, hi haurà opcions de menú vegetarià i vegà. Si us plau, indiqueu-ho a l'apartat de restriccions dietètiques.">Sí, contamos con opciones de menú vegetariano y vegano. Por favor indicadlo en restricciones dietéticas.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3 data-es="¿Hay estacionamiento disponible?" data-ca="Hi ha aparcament disponible?">¿Hay estacionamiento disponible?</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-es="Sí, la finca cuenta con amplio estacionamiento para todos nuestros invitados." data-ca="Sí, la finca disposa d'aparcament suficient per a tots els convidats.">Sí, la finca cuenta con amplio estacionamiento para todos nuestros invitados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>Elena <span class="heart">♡</span> Miquel</p>
+            <p data-es="30 de octubre de 2027" data-ca="30 d'octubre de 2027">30 de octubre de 2027</p>
+            <p style="font-size: 12px; margin-top: 20px;" data-es="Gracias por ser parte de nuestro día especial" data-ca="Gràcies per formar part del nostre dia especial">Gracias por ser parte de nuestro día especial</p>
+        </div>
+    </footer>
+
+    <script>
+        // =====================================================================
+        // CODIS DE DESCOMPTE DELS HOTELS  ✏️  EDITA AQUÍ
+        // Escriu cada codi entre les cometes. Si un codi és buit (''),
+        // la web mostra "properament". Quan hi ha codi, tocant-lo es copia.
+        // =====================================================================
+        const CODIS_DESCOMPTE = {
+            amistad: '',   // Sercotel Amistad Murcia
+            barcelo: '',   // Barceló Murcia Siete Coronas
+            rincon:  '',   // Hotel Murcia Rincón de Pepe
+            cetina:  ''    // Hotel Cetina Murcia
+        };
+
+        // Data i hora de la cerimònia (hora peninsular d'estiu, UTC+2)
+        const WEDDING_DATE = new Date('2027-10-30T12:30:00+02:00').getTime();
+
+        const TEXTS = {
+            es: {
+                pending: 'próximamente',
+                tapToCopy: 'Toca para copiar',
+                copied: '¡Copiado!',
+                copyError: 'No se ha podido copiar. Selecciona el código y cópialo a mano.',
+                sending: 'Enviando…'
+            },
+            ca: {
+                pending: 'properament',
+                tapToCopy: 'Toca per copiar',
+                copied: 'Copiat!',
+                copyError: "No s'ha pogut copiar. Selecciona el codi i copia'l a mà.",
+                sending: 'Enviant…'
+            }
+        };
+
+        let currentLanguage = 'es';
+        try {
+            currentLanguage = localStorage.getItem('language') || 'es';
+        } catch (e) { /* localStorage no disponible */ }
+
+        // HAMBURGER MENU
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // LANGUAGE
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            try { localStorage.setItem('language', lang); } catch (e) {}
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+
+            // Textos traduïbles
+            document.querySelectorAll('[data-es]').forEach(element => {
+                const text = element.getAttribute('data-' + lang);
+                if (text === null) return;
+                if (element.matches('.faq-answer p')) {
+                    element.innerHTML = text; // conté <strong>
+                } else {
+                    element.textContent = text;
+                }
+            });
+
+            // Placeholders
+            document.querySelectorAll('[data-es-placeholder]').forEach(element => {
+                element.placeholder = element.getAttribute('data-' + lang + '-placeholder');
+            });
+
+            renderDiscountCodes();
+        }
+
+        // DISCOUNT CODES
+        function renderDiscountCodes() {
+            const t = TEXTS[currentLanguage];
+            document.querySelectorAll('.discount-chip').forEach(chip => {
+                const code = (CODIS_DESCOMPTE[chip.dataset.hotel] || '').trim();
+                const codeEl = chip.querySelector('.discount-code');
+                chip.classList.remove('copied');
+                codeEl.textContent = code || t.pending;
+                codeEl.classList.toggle('pending', !code);
+                chip.disabled = !code;
+                chip.title = code ? t.tapToCopy : '';
+                chip.setAttribute('aria-label', code ? t.tapToCopy + ': ' + code : '');
+            });
+        }
+
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise((resolve, reject) => {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                try {
+                    document.execCommand('copy') ? resolve() : reject();
+                } catch (err) {
+                    reject(err);
+                } finally {
+                    document.body.removeChild(area);
+                }
+            });
+        }
+
+        document.querySelectorAll('.discount-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                const code = (CODIS_DESCOMPTE[this.dataset.hotel] || '').trim();
+                if (!code) return;
+                const codeEl = this.querySelector('.discount-code');
+                const t = TEXTS[currentLanguage];
+                copyText(code)
+                    .then(() => {
+                        this.classList.add('copied');
+                        codeEl.textContent = t.copied;
+                    })
+                    .catch(() => {
+                        codeEl.textContent = code;
+                        alertFallback(this, t.copyError);
+                    })
+                    .finally(() => {
+                        clearTimeout(this._timer);
+                        this._timer = setTimeout(() => {
+                            this.classList.remove('copied');
+                            codeEl.textContent = code;
+                        }, 2000);
+                    });
+            });
+        });
+
+        function alertFallback(chip, message) {
+            chip.title = message;
+        }
+
+        setLanguage(currentLanguage);
+
+        // COUNTDOWN
+        let countdownInterval = null;
+
+        function updateCountdown() {
+            const difference = WEDDING_DATE - Date.now();
+
+            if (difference <= 0) {
+                document.getElementById('countdown').style.display = 'none';
+                document.getElementById('countdownMessage').style.display = 'block';
+                if (countdownInterval) clearInterval(countdownInterval);
+                return;
+            }
+
+            const dias = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('dias').textContent = dias;
+            document.getElementById('horas').textContent = horas;
+            document.getElementById('minutos').textContent = minutos;
+            document.getElementById('segundos').textContent = segundos;
+        }
+
+        updateCountdown();
+        countdownInterval = setInterval(updateCountdown, 1000);
+
+        // COMPANION NAME FIELD VISIBILITY
+        const acompanantesRadios = document.querySelectorAll('input[name="acompanantes"]');
+        const companionNameGroup = document.getElementById('companion-name-group');
+        const companionNameInput = document.getElementById('companion-name');
+
+        acompanantesRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === '2') {
+                    companionNameGroup.style.display = 'block';
+                    companionNameInput.required = true;
+                } else {
+                    companionNameGroup.style.display = 'none';
+                    companionNameInput.required = false;
+                    companionNameInput.value = '';
+                }
+            });
+        });
+
+        // FORM HANDLING - ENVIAR A GOOGLE SHEETS
+        const scriptUrl = 'https://script.google.com/macros/s/AKfycbysEKrurTMqOVNYrzgMik6PPEJpd6_QPLJID0cXxmxQ-dRCrKck1q-HMog3QwPAnY_I/exec';
+        const rsvpForm = document.getElementById('rsvpForm');
+        const submitBtn = rsvpForm.querySelector('.submit-btn');
+        const successMsg = document.getElementById('successMessage');
+        const errorMsg = document.getElementById('errorMessage');
+
+        rsvpForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const data = {
+                'nombre': document.getElementById('nombre').value,
+                'email': document.getElementById('email').value,
+                'asistencia': document.querySelector('input[name="asistencia"]:checked').value,
+                'acompanantes': document.querySelector('input[name="acompanantes"]:checked').value,
+                'acompanante_nombre': companionNameInput.value || '',
+                'transporte': document.querySelector('input[name="transporte"]:checked').value,
+                'alergias': document.getElementById('alergias').value || '',
+                'mensaje': document.getElementById('mensaje').value || ''
+            };
+
+            const params = new URLSearchParams();
+            for (let key in data) {
+                params.append(key, data[key]);
+            }
+
+            // Estat "enviant"
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.textContent = TEXTS[currentLanguage].sending;
+
+            fetch(scriptUrl, {
+                method: 'POST',
+                body: params,
+                mode: 'no-cors'
+            })
+            .then(() => {
+                // Les dades han sortit correctament cap a Google Sheets
+                successMsg.style.display = 'block';
+                successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                rsvpForm.reset();
+                companionNameGroup.style.display = 'none';
+                companionNameInput.required = false;
+                setTimeout(() => { successMsg.style.display = 'none'; }, 8000);
+            })
+            .catch(error => {
+                // Error de connexió: NO s'esborra el formulari
+                console.error('Error enviant el formulari:', error);
+                errorMsg.style.display = 'block';
+                errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = submitBtn.getAttribute('data-' + currentLanguage);
+            });
+        });
+
+        // FAQ TOGGLE
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+
+            answer.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+    </script>
+
+    <!-- FLOATING GAME BUTTON -->
+    <button id="floatingGameBtn" title="Jugar">🎮</button>
+
+    <!-- GAME MODAL -->
+    <div id="gameModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2></h2>
+                <button id="closeGameBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="gameContainer"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Game Modal Handler
+        const floatingGameBtn = document.getElementById('floatingGameBtn');
+        const gameModal = document.getElementById('gameModal');
+        const closeGameBtn = document.getElementById('closeGameBtn');
+        const gameContainer = document.getElementById('gameContainer');
+
+        // Cargar el juego (será un iframe o contenedor)
+        floatingGameBtn.addEventListener('click', function() {
+            gameModal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+
+            // Si el contenedor está vacío, cargar el juego
+            if (gameContainer.innerHTML === '') {
+                // Crear iframe para el juego
+                const iframe = document.createElement('iframe');
+                iframe.src = 'super-mario-boda-ultimate-2.html';
+                iframe.setAttribute('frameborder', '0');
+                iframe.setAttribute('scrolling', 'no');
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.border = 'none';
+                iframe.style.borderRadius = '0 0 10px 10px';
+                gameContainer.appendChild(iframe);
+            }
+        });
+
+        closeGameBtn.addEventListener('click', function() {
+            gameModal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        });
+
+        // Cerrar modal al hacer clic fuera
+        gameModal.addEventListener('click', function(e) {
+            if (e.target === gameModal) {
+                gameModal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        });
+
+        // Cerrar con tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && gameModal.style.display === 'block') {
+                gameModal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        });
+    </script>
+
+</body>
